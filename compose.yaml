@@ -16,7 +16,7 @@ services:
       DRUPAL_DB_PASSWORD: ${DRUPAL_DB_PASSWORD:?Ejecuta bash scripts/setup.sh}
       DRUPAL_HASH_SALT: ${DRUPAL_HASH_SALT:?Ejecuta bash scripts/setup.sh}
       PATITAS_DOMAIN: ${PATITAS_DOMAIN:-}
-      PATITAS_CHAT_WEBHOOK: ${PATITAS_CHAT_WEBHOOK-http://n8n:5678/webhook/maskotitas-chat}
+      PATITAS_CHAT_WEBHOOK: ${PATITAS_CHAT_WEBHOOK:-}
       PATITAS_CHAT_INTERNAL: ${PATITAS_CHAT_INTERNAL:-1}
     depends_on:
       db:
@@ -39,6 +39,7 @@ services:
       retries: 30
 
   n8n:
+    profiles: ["ai"]
     image: docker.n8n.io/n8nio/n8n:2.50.12
     restart: unless-stopped
     entrypoint: ["tini", "--", "/bin/sh", "/bootstrap/start.sh"]
@@ -63,6 +64,7 @@ services:
         condition: service_completed_successfully
 
   ollama:
+    profiles: ["ai"]
     image: ollama/ollama:latest
     restart: unless-stopped
     volumes:
@@ -74,6 +76,7 @@ services:
       retries: 30
 
   ollama-model:
+    profiles: ["ai"]
     image: ollama/ollama:latest
     entrypoint: ["ollama", "pull", "qwen2.5:3b"]
     environment:

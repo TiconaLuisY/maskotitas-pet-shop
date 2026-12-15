@@ -30,7 +30,7 @@ Puedes establecer tu propia contraseña desde la página de tu cuenta. Para dete
 
 ## Primera instalación en otro equipo
 
-Requisitos del servidor: Git, Docker Engine iniciado y el complemento Docker Compose v2. PHP, Composer, MariaDB, n8n y Ollama se ejecutan en contenedores.
+Requisitos del servidor: Git, Docker Engine iniciado y el complemento Docker Compose v2. PHP, Composer y MariaDB se ejecutan en contenedores. n8n y Ollama están disponibles como servicios opcionales.
 
 ```bash
 git clone https://github.com/TiconaLuisY/maskotitas-pet-shop.git
@@ -38,7 +38,7 @@ cd maskotitas-pet-shop
 bash scripts/setup.sh
 ```
 
-El script genera `.env`, construye la imagen de Drupal con las versiones de `composer.lock`, espera a MariaDB, instala Drupal en español e importa el catálogo incluido. Muestra un enlace temporal de administración. En el mismo despliegue se descarga `qwen2.5:3b` y se importa y publica el flujo de n8n. La primera ejecución necesita acceso saliente para descargar dependencias, imágenes y el modelo.
+El script genera `.env`, construye la imagen de Drupal con las versiones de `composer.lock`, espera a MariaDB, instala Drupal en español e importa el catálogo incluido. Muestra un enlace temporal de administración. El chat arranca con la búsqueda por reglas de Drupal. La primera ejecución necesita acceso saliente para descargar dependencias e imágenes.
 
 ### Publicar en AWS con HTTPS
 
@@ -62,7 +62,7 @@ Conserva `.env` y los volúmenes de MariaDB, archivos de Drupal, n8n y Caddy al 
 - Checkout de invitado y pago manual de demostración.
 - Panel de Drupal para editar los productos y consultar pedidos.
 - Asistente de Maskotitas con consultas básicas a los productos publicados y preguntas frecuentes.
-- Asistente de n8n con Ollama y búsqueda local de respaldo.
+- Asistente de búsqueda por reglas en Drupal y flujo opcional de n8n con Ollama.
 
 ## Catálogo de Acu Li
 
@@ -81,9 +81,18 @@ Para renovar la selección: `python3 scripts/fetch-foods.py --discover --variati
 
 ## Chat con n8n
 
-El navegador llama a Drupal. Drupal filtra los productos publicados y envía a n8n el mensaje y hasta cuatro coincidencias del catálogo. El flujo incluido llama a Ollama en `http://ollama:11434` y devuelve un objeto JSON con `output`. Drupal añade los enlaces a las fichas. Las respuestas predefinidas, las consultas sin coincidencias y los errores del modelo se atienden con el buscador local.
+El navegador llama a Drupal. Por defecto, Drupal responde con preguntas frecuentes y filtra los productos publicados por mascota, categoría, marca o tipo de alimento.
 
-El flujo incluido se importa automáticamente en una instancia nueva de n8n. Puedes abrirlo en el editor con el nombre **Maskotitas · Asistente Ollama**. Para usar un flujo externo que solo espera el contrato original de Chat Trigger, define `PATITAS_CHAT_INTERNAL=0` y `PATITAS_CHAT_WEBHOOK=https://...` en `.env`. Para activar solo la búsqueda local, define `PATITAS_CHAT_WEBHOOK=`. Aplica los cambios con `docker compose up -d web`.
+Para activar la IA incluida, configura `PATITAS_CHAT_WEBHOOK=http://n8n:5678/webhook/maskotitas-chat` en `.env` y ejecuta:
+
+```bash
+docker compose --profile ai up -d n8n
+docker compose up -d web
+```
+
+Se descarga el modelo definido en Compose y se importa el flujo durante el primer arranque. Con n8n habilitado, Drupal le envía el mensaje y hasta cuatro coincidencias del catálogo. El flujo incluido llama a Ollama en `http://ollama:11434` y devuelve un objeto JSON con `output`. Drupal añade los enlaces a las fichas. Las respuestas predefinidas, las consultas sin coincidencias y los errores del modelo se atienden con el buscador local.
+
+El flujo incluido se importa automáticamente en una instancia nueva de n8n. Puedes abrirlo en el editor con el nombre **Maskotitas · Asistente Ollama**. Para usar un flujo externo que solo espera el contrato original de Chat Trigger, define `PATITAS_CHAT_INTERNAL=0` y `PATITAS_CHAT_WEBHOOK=https://...` en `.env`. Para volver a la búsqueda por reglas, deja `PATITAS_CHAT_WEBHOOK=` y ejecuta `docker compose up -d web`. Puedes detener los servicios de IA con `docker compose --profile ai stop n8n ollama ollama-model`.
 
 La API `/patitas/catalogo.json` devuelve los productos publicados. Admite `marca`, `categoria` y `mascota`, con un máximo de 100 productos por página. Usa `next` para recorrer más resultados. El chat del navegador requiere un token CSRF y limita los mensajes por IP.
 

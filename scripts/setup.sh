@@ -58,5 +58,3 @@ else
 fi
 printf 'Tienda: %s\n' "$url"
 docker compose exec -T --user www-data web vendor/bin/drush uli --uri="$url"
-docker compose up -d n8n
-docker compose up -d --wait --wait-timeout 130 --no-deps n8n
