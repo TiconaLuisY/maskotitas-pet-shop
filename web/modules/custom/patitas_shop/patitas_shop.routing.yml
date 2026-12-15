@@ -37,6 +37,15 @@ patitas_shop.about:
     _title: 'Conócenos'
   requirements:
     _permission: 'access content'
+patitas_shop.chat_token:
+  path: '/patitas/chat/token'
+  defaults:
+    _controller: '\Drupal\patitas_shop\Controller\ChatController::token'
+  methods: [GET]
+  requirements:
+    _permission: 'access content'
+  options:
+    no_cache: TRUE
 patitas_shop.chat:
   path: '/patitas/chat'
   defaults:

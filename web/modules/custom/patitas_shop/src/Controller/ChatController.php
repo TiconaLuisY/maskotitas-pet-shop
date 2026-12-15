@@ -5,8 +5,18 @@ namespace Drupal\patitas_shop\Controller;
 use Drupal\Core\Controller\ControllerBase;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
 
 final class ChatController extends ControllerBase {
+
+  public function token(Request $request): Response {
+    $request->getSession()->set('patitas_chat_started', TRUE);
+    $token = \Drupal::csrfToken()->get(\Drupal\Core\Access\CsrfRequestHeaderAccessCheck::TOKEN_KEY);
+    return new Response($token, 200, [
+      'Content-Type' => 'text/plain',
+      'Cache-Control' => 'private, no-store',
+    ]);
+  }
 
   public function reply(Request $request): JsonResponse {
     $token = $request->headers->get('X-CSRF-Token', '');
