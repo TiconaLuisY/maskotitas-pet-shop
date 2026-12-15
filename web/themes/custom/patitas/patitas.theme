@@ -22,7 +22,6 @@ function patitas_preprocess_page(array &$variables): void {
     }
   }
   $variables['#cache']['max-age'] = 0;
-  $variables['patitas_chat_mode'] = getenv('PATITAS_CHAT_WEBHOOK') ? 'n8n' : 'local';
   $variables['#attached']['drupalSettings']['patitas'] = ['chatUrl' => base_path() . 'patitas/chat', 'tokenUrl' => base_path() . 'patitas/chat/token'];
 }
 

@@ -21,9 +21,6 @@ if [[ ! -f .env ]]; then
     printf 'DRUPAL_HASH_SALT=%s\n' "$(random_hex)"
   } > .env
 fi
-if ! grep -q '^N8N_ENCRYPTION_KEY=.' .env; then
-  printf '\nN8N_ENCRYPTION_KEY=%s\n' "$(random_hex)" >> .env
-fi
 if [[ ${domain:-} ]]; then
   sed -i '/^PATITAS_DOMAIN=/d' .env
   printf 'PATITAS_DOMAIN=%s\n' "$domain" >> .env

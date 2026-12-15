@@ -39,44 +39,10 @@ final class ChatController extends ControllerBase {
       return new JsonResponse(['error' => 'Has enviado varios mensajes. Espera un minuto para continuar.'], 429);
     }
     $flood->register('patitas.chat', 60, $identifier);
-    $webhook = trim(getenv('PATITAS_CHAT_WEBHOOK') ?: '');
-    if ($webhook !== '') {
-      $local = getenv('PATITAS_CHAT_INTERNAL') === '1' ? $this->localReply($message) : NULL;
-      if ($local !== NULL && empty($local['links'])) {
-        return new JsonResponse($local);
-      }
-      try {
-        $session = $request->getSession();
-        $session->start();
-        $payload = ['action' => 'sendMessage', 'chatInput' => $message, 'sessionId' => hash_hmac('sha256', $session->getId(), \Drupal\Core\Site\Settings::getHashSalt())];
-        if ($local !== NULL) {
-          $payload['catalog'] = array_column($local['links'], 'label');
-        }
-        $response = \Drupal::httpClient()->post($webhook, [
-          'timeout' => 25,
-          'connect_timeout' => 5,
-          'allow_redirects' => FALSE,
-          'json' => $payload,
-        ]);
-        $answer = json_decode((string) $response->getBody(), TRUE, 8, JSON_THROW_ON_ERROR);
-        $text = $answer['output'] ?? $answer['text'] ?? NULL;
-        if (!is_string($text) || trim($text) === '') {
-          throw new \UnexpectedValueException('n8n returned no text response.');
-        }
-        return new JsonResponse(['reply' => mb_substr($text, 0, 4000), 'mode' => 'n8n'] + ($local === NULL ? [] : ['links' => $local['links']]));
-      }
-      catch (\Throwable $e) {
-        \Drupal::logger('patitas_shop')->warning('El servicio de chat no respondió. Tipo de error: @type.', ['@type' => get_class($e)]);
-        if ($local !== NULL) {
-          return new JsonResponse($local);
-        }
-        return new JsonResponse(['error' => 'El chat no está disponible en este momento. Puedes explorar el catálogo o intentarlo de nuevo.'], 503);
-      }
-    }
-    return new JsonResponse($this->localReply($message));
+    return new JsonResponse($this->replyFromCatalog($message));
   }
 
-  private function localReply(string $message): array {
+  private function replyFromCatalog(string $message): array {
     $text = mb_strtolower($message);
     if (preg_match('/(horario|hora|abren|atienden)/u', $text)) {
       return ['reply' => 'El horario de Maskotitas todavía no está confirmado en esta demostración. Consulta su perfil de TikTok @maskotitas.pe para obtener información del negocio.', 'mode' => 'local'];

@@ -1,6 +1,6 @@
 name: Patitas Shop
 type: module
-description: 'Catálogo, carrito y conexión de chat para la tienda Patitas.'
+description: 'Catálogo, carrito y asistente de catálogo para la tienda Patitas.'
 package: Patitas
 core_version_requirement: ^11
 dependencies:
