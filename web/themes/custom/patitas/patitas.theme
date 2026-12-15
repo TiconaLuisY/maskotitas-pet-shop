@@ -1,0 +1,31 @@
+<?php
+
+/**
+ * @file
+ * Presentation data for Patitas.
+ */
+
+function patitas_preprocess(array &$variables): void {
+  $variables['patitas_assets'] = base_path() . \Drupal::service('extension.list.theme')->getPath('patitas') . '/assets';
+  $variables['shop_brand_name'] = \Drupal::config('system.site')->get('name');
+  $catalog_source = \Drupal::config('patitas_shop.catalog')->get('source_name');
+  $variables['shop_catalog_provisional'] = $catalog_source && $catalog_source !== $variables['shop_brand_name'];
+  $variables['shop_catalog_source_name'] = $catalog_source;
+}
+
+function patitas_preprocess_page(array &$variables): void {
+  $variables['patitas_checkout'] = \Drupal::routeMatch()->getRouteName() === 'commerce_checkout.form';
+  $variables['cart_count'] = 0;
+  foreach (\Drupal::service('commerce_cart.cart_provider')->getCarts() as $cart) {
+    foreach ($cart->getItems() as $item) {
+      $variables['cart_count'] += (int) $item->getQuantity();
+    }
+  }
+  $variables['#cache']['max-age'] = 0;
+  $variables['patitas_chat_mode'] = getenv('PATITAS_CHAT_WEBHOOK') ? 'n8n' : 'local';
+  $variables['#attached']['drupalSettings']['patitas'] = ['chatUrl' => base_path() . 'patitas/chat', 'tokenUrl' => base_path() . 'session/token'];
+}
+
+function patitas_preprocess_html(array &$variables): void {
+  $variables['attributes']['class'][] = 'patitas-site';
+}

@@ -1,0 +1,19 @@
+uuid: f9354182-580d-45b1-bfc0-ba157f538415
+langcode: es
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.default
+    - field.storage.commerce_product.field_source_url
+id: commerce_product.default.field_source_url
+field_name: field_source_url
+entity_type: commerce_product
+bundle: default
+label: 'Ficha de referencia (Acu Li)'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,22 @@
+uuid: 68b9212f-c28c-417d-a2a0-5072382a4f35
+langcode: es
+status: false
+dependencies:
+  module:
+    - help
+  theme:
+    - patitas
+_core:
+  default_config_hash: VfPFqqxfkomud5CO8DUijw85QIl9GIxh_nIxLOYESxg
+id: patitas_help
+theme: patitas
+region: content
+weight: 0
+provider: null
+plugin: help_block
+settings:
+  id: help_block
+  label: Ayuda
+  label_display: '0'
+  provider: help
+visibility: {  }

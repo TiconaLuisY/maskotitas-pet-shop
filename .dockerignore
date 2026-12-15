@@ -1,0 +1,15 @@
+.git
+.env
+vendor
+web/sites/default/files
+private
+backups
+.env.*
+web/core
+web/modules/contrib
+web/themes/contrib
+web/profiles/contrib
+web/sites/*/settings.php
+data/source-cache
+data/aculi-foods-draft.json
+**/__pycache__

@@ -1,0 +1,103 @@
+name: patitas
+
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8088:80"
+    volumes:
+      - public_files:/var/www/html/web/sites/default/files
+      - private_files:/var/www/html/private
+    environment:
+      DRUPAL_DB_HOST: db
+      DRUPAL_DB_NAME: patitas
+      DRUPAL_DB_USER: patitas
+      DRUPAL_DB_PASSWORD: ${DRUPAL_DB_PASSWORD:?Ejecuta bash scripts/setup.sh}
+      DRUPAL_HASH_SALT: ${DRUPAL_HASH_SALT:?Ejecuta bash scripts/setup.sh}
+      PATITAS_DOMAIN: ${PATITAS_DOMAIN:-}
+      PATITAS_CHAT_WEBHOOK: ${PATITAS_CHAT_WEBHOOK-http://n8n:5678/webhook/maskotitas-chat}
+      PATITAS_CHAT_INTERNAL: ${PATITAS_CHAT_INTERNAL:-1}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: patitas
+      MARIADB_USER: patitas
+      MARIADB_PASSWORD: ${DRUPAL_DB_PASSWORD:?Ejecuta bash scripts/setup.sh}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - database:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:2.50.12
+    restart: unless-stopped
+    entrypoint: ["tini", "--", "/bin/sh", "/bootstrap/start.sh"]
+    environment:
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?Ejecuta bash scripts/setup.sh}
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+      N8N_SECURE_COOKIE: "true"
+      EXECUTIONS_DATA_SAVE_ON_SUCCESS: none
+    ports:
+      - "127.0.0.1:5678:5678"
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./n8n:/bootstrap:ro
+    depends_on:
+      ollama-model:
+        condition: service_completed_successfully
+
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    volumes:
+      - models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  ollama-model:
+    image: ollama/ollama:latest
+    entrypoint: ["ollama", "pull", "qwen2.5:3b"]
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    depends_on:
+      ollama:
+        condition: service_healthy
+
+  proxy:
+    image: caddy:2
+    profiles: ["aws"]
+    restart: unless-stopped
+    environment:
+      PATITAS_DOMAIN: ${PATITAS_DOMAIN:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - proxy_config:/config
+    depends_on:
+      - web
+
+volumes:
+  database:
+  public_files:
+  private_files:
+  n8n_data:
+  models:
+  certificates:
+  proxy_config:

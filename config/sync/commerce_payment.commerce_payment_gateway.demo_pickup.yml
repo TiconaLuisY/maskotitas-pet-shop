@@ -1,0 +1,19 @@
+uuid: cf1d95ce-c711-4397-95d1-2a2c1c3edd00
+langcode: es
+status: true
+dependencies: {  }
+id: demo_pickup
+label: 'Pago al recoger (demostración)'
+weight: null
+plugin: manual
+configuration:
+  display_label: 'Pago al recoger (demostración)'
+  mode: n/a
+  payment_method_types:
+    - credit_card
+  collect_billing_information: false
+  instructions:
+    value: 'Pedido de prueba confirmado. No se cobra dinero ni se realizan entregas.'
+    format: plain_text
+conditions: {  }
+conditionOperator: AND

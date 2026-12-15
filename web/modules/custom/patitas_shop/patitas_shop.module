@@ -1,0 +1,27 @@
+<?php
+
+/**
+ * @file
+ * Theme definitions for the Patitas storefront.
+ */
+
+function patitas_shop_theme(): array {
+  return [
+    'patitas_home' => ['variables' => ['products' => [], 'categories' => []]],
+    'patitas_catalog' => ['variables' => ['products' => [], 'filters' => [], 'count' => 0, 'categories' => [], 'brands' => [], 'pager' => NULL, 'source' => []]],
+    'patitas_product' => ['variables' => ['product' => [], 'cart_form' => NULL, 'related' => []]],
+    'patitas_about' => ['variables' => []],
+  ];
+}
+
+function patitas_shop_page_attachments(array &$attachments): void {
+  // The header contains the visitor's cart; never share its rendered response.
+  \Drupal::service('page_cache_kill_switch')->trigger();
+  $attachments['#cache']['max-age'] = 0;
+}
+
+function patitas_shop_form_alter(array &$form, \Drupal\Core\Form\FormStateInterface $form_state, string $form_id): void {
+  if ($form_id === 'commerce_checkout_flow_multistep_default' && \Drupal::routeMatch()->getParameter('step') === 'review' && isset($form['actions']['next'])) {
+    $form['actions']['next']['#value'] = t('Confirmar pedido de prueba');
+  }
+}

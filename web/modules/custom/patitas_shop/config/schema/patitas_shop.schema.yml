@@ -1,0 +1,22 @@
+patitas_shop.catalog:
+  type: config_object
+  label: 'Origen del catálogo Patitas'
+  mapping:
+    source_name:
+      type: string
+      label: 'Nombre de la fuente'
+    source_url:
+      type: string
+      label: 'URL de la fuente'
+    checked_at:
+      type: string
+      label: 'Fecha y hora de consulta'
+    product_count:
+      type: integer
+      label: 'Número de productos importados'
+    brand_count:
+      type: integer
+      label: 'Número de marcas importadas'
+    scope:
+      type: string
+      label: 'Alcance del catálogo'

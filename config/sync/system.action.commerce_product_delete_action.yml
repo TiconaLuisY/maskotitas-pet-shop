@@ -1,0 +1,16 @@
+uuid: 4c1334b6-593f-4395-8cb3-4f5fa1700252
+langcode: es
+status: true
+dependencies:
+  module:
+    - commerce_product
+  enforced:
+    module:
+      - commerce_product
+_core:
+  default_config_hash: OHXQpgNjqh0nG6rRmaprOm94zIX-wAmSu3TlY2JBn54
+id: commerce_product_delete_action
+label: 'Borrar producto'
+type: commerce_product
+plugin: 'entity:delete_action:commerce_product'
+configuration: {  }

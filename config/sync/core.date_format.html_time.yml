@@ -1,0 +1,10 @@
+uuid: 1bc2c2a7-e46b-433c-8eac-6817b93e6ccb
+langcode: es
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: M7yqicYkU36hRy5p9drAaGBBihhUD1OyujFrAaQ93ZE
+id: html_time
+label: 'Hora HTML'
+locked: true
+pattern: 'H:i:s'

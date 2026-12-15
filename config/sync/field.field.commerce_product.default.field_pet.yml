@@ -1,0 +1,19 @@
+uuid: 735664eb-f390-47a8-ae15-5bd23bfd54a1
+langcode: es
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.default
+    - field.storage.commerce_product.field_pet
+id: commerce_product.default.field_pet
+field_name: field_pet
+entity_type: commerce_product
+bundle: default
+label: Mascota
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

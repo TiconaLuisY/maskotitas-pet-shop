@@ -1,0 +1,11 @@
+storefront:
+  css:
+    theme:
+      css/storefront.css: {}
+      css/branding.css: {}
+  js:
+    js/storefront.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once

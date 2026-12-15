@@ -1,0 +1,15 @@
+uuid: f3890e39-65a8-430e-9c8b-63cd2dc56482
+langcode: es
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: _z3gRqT6raSp9842zsMlka4awElMiTaIMS4tZpjP3_E
+id: default
+label: 'Por defecto'
+traits: {  }
+locked: false
+description: ''
+variationTypes:
+  - default
+multipleVariations: true
+injectVariationFields: true

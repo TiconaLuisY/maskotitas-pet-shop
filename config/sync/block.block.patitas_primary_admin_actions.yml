@@ -1,0 +1,20 @@
+uuid: 487e62fa-4b4c-48c7-94de-db1f41aecb20
+langcode: es
+status: false
+dependencies:
+  theme:
+    - patitas
+_core:
+  default_config_hash: Q9_2whdOj1YIomfvsIfopROW4FT_X5pY0DjdOiOaQ5U
+id: patitas_primary_admin_actions
+theme: patitas
+region: content
+weight: -5
+provider: null
+plugin: local_actions_block
+settings:
+  id: local_actions_block
+  label: 'Acciones principales de administración'
+  label_display: '0'
+  provider: core
+visibility: {  }

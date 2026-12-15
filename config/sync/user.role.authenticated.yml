@@ -1,0 +1,28 @@
+uuid: ba51388d-f6dd-4f43-a437-62410b3260d8
+langcode: es
+status: true
+dependencies:
+  config:
+    - filter.format.basic_html
+  module:
+    - commerce_checkout
+    - commerce_order
+    - commerce_payment
+    - commerce_product
+    - file
+    - filter
+    - system
+_core:
+  default_config_hash: wkW7P5A53YhGmsgamrmTbfwpZrqdnPYiJdoAZQtdmJg
+id: authenticated
+label: 'Usuario autenticado'
+weight: 1
+is_admin: false
+permissions:
+  - 'access checkout'
+  - 'access content'
+  - 'delete own files'
+  - 'manage own commerce_payment_method'
+  - 'use text format basic_html'
+  - 'view commerce_product'
+  - 'view own commerce_order'

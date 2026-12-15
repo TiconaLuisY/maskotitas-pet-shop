@@ -1,0 +1,42 @@
+uuid: e743d32c-6144-4736-a7e6-d5dbd7f57e6a
+langcode: es
+status: true
+dependencies:
+  config:
+    - commerce_order.commerce_order_type.default
+    - core.entity_form_mode.commerce_order.order_details
+  enforced:
+    module:
+      - commerce_order
+_core:
+  default_config_hash: 0ZwZqvJQJvElE8AQiaMbXwtoV8gXUnp0Hdpat9Mu2pM
+id: commerce_order.default.order_details
+targetEntityType: commerce_order
+bundle: default
+mode: order_details
+content:
+  cart:
+    type: boolean_checkbox
+    weight: 20
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  mail:
+    type: email_default
+    weight: 0
+    region: content
+    settings:
+      placeholder: ''
+      size: 60
+    third_party_settings: {  }
+hidden:
+  adjustments: true
+  billing_profile: true
+  customer_comments: true
+  ip_address: true
+  order_items: true
+  order_number: true
+  state: true
+  store_id: true
+  uid: true

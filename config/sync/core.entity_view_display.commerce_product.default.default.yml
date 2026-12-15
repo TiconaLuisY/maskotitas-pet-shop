@@ -1,0 +1,69 @@
+uuid: 17710dc7-fa5d-4d93-961d-cbfe18ac6423
+langcode: es
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.default
+    - field.field.commerce_product.default.body
+    - field.field.commerce_product.default.field_art
+    - field.field.commerce_product.default.field_brand
+    - field.field.commerce_product.default.field_category
+    - field.field.commerce_product.default.field_color
+    - field.field.commerce_product.default.field_description
+    - field.field.commerce_product.default.field_food_type
+    - field.field.commerce_product.default.field_label
+    - field.field.commerce_product.default.field_pet
+    - field.field.commerce_product.default.field_source_checked
+    - field.field.commerce_product.default.field_source_url
+    - field.field.commerce_product.default.field_weight
+  module:
+    - commerce_product
+    - text
+_core:
+  default_config_hash: 10qgl6V_HwkrJufzsNCV75OpqOeMzzKDJb3BhaogmzQ
+id: commerce_product.default.default
+targetEntityType: commerce_product
+bundle: default
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: -5
+    region: content
+  variations:
+    type: commerce_add_to_cart
+    label: hidden
+    settings:
+      show_quantity: false
+      default_quantity: '1'
+      combine: true
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  created: true
+  field_art: true
+  field_brand: true
+  field_category: true
+  field_color: true
+  field_description: true
+  field_food_type: true
+  field_label: true
+  field_pet: true
+  field_source_checked: true
+  field_source_url: true
+  field_weight: true
+  langcode: true
+  stores: true
+  uid: true

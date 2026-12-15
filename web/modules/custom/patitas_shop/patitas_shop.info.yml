@@ -1,0 +1,12 @@
+name: Patitas Shop
+type: module
+description: 'Catálogo, carrito y conexión de chat para la tienda Patitas.'
+package: Patitas
+core_version_requirement: ^11
+dependencies:
+  - drupal:node
+  - commerce:commerce_product
+  - commerce:commerce_store
+  - commerce:commerce_cart
+  - commerce:commerce_checkout
+  - commerce:commerce_payment

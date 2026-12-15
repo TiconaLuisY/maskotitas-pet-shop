@@ -1,0 +1,9 @@
+uuid: 0bc1ca4d-6288-4a9e-b04f-3dccd72f2cb8
+langcode: es
+status: true
+dependencies: {  }
+currencyCode: PEN
+name: 'sol peruano'
+numericCode: '604'
+symbol: PEN
+fractionDigits: 2

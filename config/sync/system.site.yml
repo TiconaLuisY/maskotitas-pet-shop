@@ -1,0 +1,15 @@
+_core:
+  default_config_hash: ijfbzDTN4CbE7Sr-6ubWzy_t1vH4OtU1doNCLssVz-4
+langcode: es
+uuid: 74ea8b3a-8f32-4dd1-9372-7614b2d8fa96
+name: Maskotitas
+mail: admin@example.com
+slogan: 'Su felicidad empieza aquí'
+page:
+  403: ''
+  404: ''
+  front: /inicio
+admin_compact_mode: false
+weight_select_max: 100
+default_langcode: es
+mail_notification: null

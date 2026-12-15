@@ -1,0 +1,11 @@
+uuid: cdeec866-b762-421f-a772-b198a8979d6b
+langcode: es
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: FGYrs0ZrjxSzRQMODyYqquV1UW5MN7S5wUG0Dp_OxWU
+id: online
+label: Conectado
+traits: {  }
+locked: false
+description: ''

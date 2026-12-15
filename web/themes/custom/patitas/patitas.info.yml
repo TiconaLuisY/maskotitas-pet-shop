@@ -1,0 +1,9 @@
+name: Patitas
+type: theme
+description: 'Una tienda cálida para quienes más queremos.'
+core_version_requirement: ^11
+base theme: false
+libraries:
+  - patitas/storefront
+regions:
+  content: Content

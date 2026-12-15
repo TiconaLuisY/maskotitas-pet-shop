@@ -1,0 +1,11 @@
+{% import '@patitas/components/icons.html.twig' as icon %}
+<article class="product-card">
+  <a class="product-art product-art--{{ product.color }}" href="{{ product.url }}" aria-label="Ver {{ product.title }}">
+    {% if product.label %}<span class="product-badge">{{ product.label }}</span>{% endif %}
+    <img src="{{ patitas_assets }}/products/{{ product.art }}" alt="{{ product.title }}" width="400" height="360" loading="lazy">
+    <span class="product-open">{{ icon.svg('arrow') }}</span>
+  </a>
+  <div class="product-meta">{{ product.brand ?: product.category }} <span>·</span> {{ product.pet == 'ambos' ? 'Perros y gatos' : product.pet|capitalize }}</div>
+  <h3><a href="{{ product.url }}">{{ product.title }}</a></h3>
+  <div class="product-card-bottom"><strong>{{ product.price }}</strong><span>{{ product.weight }}</span></div>
+</article>

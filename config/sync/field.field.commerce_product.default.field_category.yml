@@ -1,0 +1,19 @@
+uuid: f95896ba-ad47-4dde-87c2-c61a22ffeb73
+langcode: es
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.default
+    - field.storage.commerce_product.field_category
+id: commerce_product.default.field_category
+field_name: field_category
+entity_type: commerce_product
+bundle: default
+label: Categoría
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

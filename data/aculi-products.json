@@ -1,0 +1,498 @@
+{
+  "source": "Acu Li",
+  "source_url": "https://aculi.pe/",
+  "checked_at": "2026-11-15T20:03:04-05:00",
+  "selection": "24 productos de precio único",
+  "products": [
+    {
+      "source_id": 35035,
+      "sku": "ACULI-35035",
+      "name": "Rambala – Perros Adultos – Pollo y Pavo – 800gr",
+      "price": "14.00",
+      "currency": "PEN",
+      "source_url": "https://aculi.pe/product/rambala-perros-adultos-albondigas-de-pollo-y-pavo-800gr/",
+      "image_url": "https://aculi.pe/wp-content/uploads/2021/02/Rambala-barf-acu-li-pet-shop-store-alimento-Perros-Adultos-Albondigas-de-Pollo-y-Pavo-400x400.jpg",
+      "pet": "perros",
+      "category": "Alimentos",
+      "presentation": "800gr",
+      "source_categories": [
+        "Rambala"
+      ],
+      "source_price_minor_unit": 0,
+      "source_price_raw": "14",
+      "image_file": "aculi-35035.jpg",
+      "image_sha256": "3760dcbfd214996c94b5b3ad8744c053300189e59565d26a46dea4a8582e44f8"
+    },
+    {
+      "source_id": 33988,
+      "sku": "ACULI-33988",
+      "name": "Felix – Paté de Salmón para Gatos – 156gr",
+      "price": "5.00",
+      "currency": "PEN",
+      "source_url": "https://aculi.pe/product/felix-pate-de-salmon-para-gatos-adultos-156gr/",
+      "image_url": "https://aculi.pe/wp-content/uploads/2021/02/felix-pate-acu-li-pet-shop-store-comida-alimento-humedo-mascotas-gatos-adultos-pavo-salmon.png",
+      "pet": "gatos",
+      "category": "Alimentos",
+      "presentation": "156gr",
+      "source_categories": [
+        "Felix",
+        "Gatos"
+      ],
+      "source_price_minor_unit": 0,
+      "source_price_raw": "5",
+      "image_file": "aculi-33988.png",
+      "image_sha256": "3239ddfa596d3f2ddf06d778e577a8b8cf342042989769762c3a4d1e2346d3f0"
+    },
+    {
+      "source_id": 42487,
+      "sku": "ACULI-42487",
+      "name": "Pollo Broaster – Juguete para Perro",
+      "price": "5.00",
+      "currency": "PEN",
+      "source_url": "https://aculi.pe/product/pollo-broaster-juguete-para-perro/",
+      "image_url": "https://aculi.pe/wp-content/uploads/2022/07/86bb0726-0aa2-424b-979a-a6d157d6ed9e-400x400.jpg",
+      "pet": "perros",
+      "category": "Juguetes",
+      "presentation": "Presentación de la ficha original",
+      "source_categories": [
+        "Accesorios",
+        "Diversión"
+      ],
+      "source_price_minor_unit": 0,
+      "source_price_raw": "5",
+      "image_file": "aculi-42487.jpg",
+      "image_sha256": "eb818e5c6cf2b50ac5d1172400bc0f663f0a5442496873a364bb49a3edfab57f"
+    },
+    {
+      "source_id": 59456,
+      "sku": "ACULI-59456",
+      "name": "La Fuente de Benito",
+      "price": "135.00",
+      "currency": "PEN",
+      "source_url": "https://aculi.pe/product/la-fuente-de-benito/",
+      "image_url": "https://aculi.pe/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-25-at-17.20.32-400x400.jpeg",
+      "pet": "gatos",
+      "category": "Accesorios",
+      "presentation": "Presentación de la ficha original",
+      "source_categories": [
+        "Accesorios",
+        "Gatos",
+        "Platos y Bebederos"
+      ],
+      "source_price_minor_unit": 0,
+      "source_price_raw": "135",
+      "image_file": "aculi-59456.jpeg",
+      "image_sha256": "81d4a49758f7bb2f6fa2f613c31c6378f2e66c9d58334c3ec30408c9bc81f735"
+    },
+    {
+      "source_id": 33499,
+      "sku": "ACULI-33499",
+      "name": "Canbo – Digestión Saludable para Perros Adultos – 330gr",
+      "price": "10.00",
+      "currency": "PEN",
+      "source_url": "https://aculi.pe/product/canbo-digestion-saludable-para-perros-adultos-330gr/",
+      "image_url": "https://aculi.pe/wp-content/uploads/2020/11/canbo-healthy-digestion-acu-li-pet-shop-alimento-humedo-perro-adulto-digestion-saludable-1.png",
+      "pet": "perros",
+      "category": "Alimentos",
+      "presentation": "330gr",
+      "source_categories": [
+        "Canbo"
+      ],
+      "source_price_minor_unit": 0,
+      "source_price_raw": "10",
+      "image_file": "aculi-33499.png",
+      "image_sha256": "a5cc51eec1ef4c7a652d8fd2a7d2edc706125c012487a526d2feb28d8792a70d"
+    },
+    {
+      "source_id": 60086,
+      "sku": "ACULI-60086",
+      "name": "Naturalistic – Perro – Crackers Brisket Beef 200grs",
+      "price": "18.00",
+      "currency": "PEN",
+      "source_url": "https://aculi.pe/product/naturalistic-perro-crackers-brisket-beef-200grs/",
+      "image_url": "https://aculi.pe/wp-content/uploads/2026/09/COD.-C2685-Cracker-Brisket-beef-copia-400x400.jpg",
+      "pet": "perros",
+      "category": "Alimentos",
+      "presentation": "200grs",
+      "source_categories": [
+        "Naturalistic",
+        "Snacks y Otros"
+      ],
+      "source_price_minor_unit": 0,
+      "source_price_raw": "18",
+      "image_file": "aculi-60086.jpg",
+      "image_sha256": "2a1bc61c2c8d8d080b0b4d1a1f74b28638371b61f263b98644d47ea8911857ff"
+    },
+    {
+      "source_id": 60089,
+      "sku": "ACULI-60089",
+      "name": "Naturalistic – Perro – Meat Paste Chicken Meat 90grs.",
+      "price": "11.00",
+      "currency": "PEN",
+      "source_url": "https://aculi.pe/product/naturalistic-perro-meat-paste-chicken-meat-90grs/",
+      "image_url": "https://aculi.pe/wp-content/uploads/2026/09/chicken_meat_paste_1080x1080px-400x400.jpg",
+      "pet": "perros",
+      "category": "Alimentos",
+      "presentation": "90grs",
+      "source_categories": [
+        "Naturalistic",
+        "Snacks y Otros"
+      ],
+      "source_price_minor_unit": 0,
+      "source_price_raw": "11",
+      "image_file": "aculi-60089.jpg",
+      "image_sha256": "cc1f82d293ee80685d9863f4f9675d9831f1c38c0924a2bf2d613a1f8dcf535d"
+    },
+    {
+      "source_id": 34521,
+      "sku": "ACULI-34521",
+      "name": "N&D – Gatos Cachorros y Hembras en Gestación y Lactancia – Pollo y Granada – 1.5 kg",
+      "price": "105.00",
+      "currency": "PEN",
+      "source_url": "https://aculi.pe/product/nd-gatos-cachorros-y-hembras-en-gestacion-y-lactancia-pollo-y-granada-1-5kg/",
+      "image_url": "https://aculi.pe/wp-content/uploads/2021/02/ND-Kittens-Frango-y-Roma-Acu-li-pet-shop-store-alimento-seco-gatos-cachorros-gatitos-bebes-pollo-y-granada.jpg",
+      "pet": "gatos",
+      "category": "Alimentos",
+      "presentation": "1.5 kg",
+      "source_categories": [
+        "Gatos",
+        "N&D"
+      ],
+      "source_price_minor_unit": 0,
+      "source_price_raw": "105",
+      "image_file": "aculi-34521.jpg",
+      "image_sha256": "2d9162e742eb19e8fb824ab9e0222d7ea48ad37e531ee15b46a86d8942afd8ed"
+    },
+    {
+      "source_id": 39930,
+      "sku": "ACULI-39930",
+      "name": "Churu – Sabor Atun",
+      "price": "14.00",
+      "currency": "PEN",
+      "source_url": "https://aculi.pe/product/churu-sabor-atun/",
+      "image_url": "https://aculi.pe/wp-content/uploads/2021/10/churu-atun-400x400.png",
+      "pet": "gatos",
+      "category": "Alimentos",
+      "presentation": "Presentación de la ficha original",
+      "source_categories": [
+        "Alimento",
+        "Churu",
+        "Churu",
+        "Gatos",
+        "Sazonadores",
+        "Snacks y otros gustitos"
+      ],
+      "source_price_minor_unit": 0,
+      "source_price_raw": "14",
+      "image_file": "aculi-39930.png",
+      "image_sha256": "f27c8c46a563a7fb7562e3a27526528b1e00ac020dc80feb223afe3a024d3fc5"
+    },
+    {
+      "source_id": 42999,
+      "sku": "ACULI-42999",
+      "name": "Monge – Gato Senior – Pollo – 1.5kg",
+      "price": "79.00",
+      "currency": "PEN",
+      "source_url": "https://aculi.pe/product/monge-gato-senior-pollo-1-5kg/",
+      "image_url": "https://aculi.pe/wp-content/uploads/2022/08/senior-400x400.png",
+      "pet": "gatos",
+      "category": "Alimentos",
+      "presentation": "1.5kg",
+      "source_categories": [
+        "Alimento",
+        "Alimento Seco",
+        "Gatos",
+        "Monge"
+      ],
+      "source_price_minor_unit": 0,
+      "source_price_raw": "79",
+      "image_file": "aculi-42999.png",
+      "image_sha256": "2fff3123fd9f64340ac5dac31eeb1a5d05e0770a7244ed9f61fbf914843aafb3"
+    },
+    {
+      "source_id": 34504,
+      "sku": "ACULI-34504",
+      "name": "Mordelón (Juguete Interactivo)",
+      "price": "40.00",
+      "currency": "PEN",
+      "source_url": "https://aculi.pe/product/mordelon-juguete-interactivo/",
+      "image_url": "https://aculi.pe/wp-content/uploads/2021/01/mordelon-acu-li-pet-shop-store-juguete-interactivo-pelota-dispensador-alimento-comida-limpia-dientes-perros--400x400.jpg",
+      "pet": "perros",
+      "category": "Juguetes",
+      "presentation": "Presentación de la ficha original",
+      "source_categories": [
+        "Diversión"
+      ],
+      "source_price_minor_unit": 0,
+      "source_price_raw": "40",
+      "image_file": "aculi-34504.jpg",
+      "image_sha256": "c8449133c57aebaf3d171182139c675fa0428e1500758ae1184895eaf19b2677"
+    },
+    {
+      "source_id": 60397,
+      "sku": "ACULI-60397",
+      "name": "Nudito Feliz",
+      "price": "9.00",
+      "currency": "PEN",
+      "source_url": "https://aculi.pe/product/nudito-feliz/",
+      "image_url": "https://aculi.pe/wp-content/uploads/2026/11/Nudito-Feliz-400x400.png",
+      "pet": "perros",
+      "category": "Juguetes",
+      "presentation": "Presentación de la ficha original",
+      "source_categories": [
+        "Accesorios",
+        "Diversión"
+      ],
+      "source_price_minor_unit": 0,
+      "source_price_raw": "9",
+      "image_file": "aculi-60397.png",
+      "image_sha256": "4d8a07bfe529ef30c089452ebafc975443020fad7e62d77b10c8d97afb22a51a"
+    },
+    {
+      "source_id": 60392,
+      "sku": "ACULI-60392",
+      "name": "Nudito de la Suerte",
+      "price": "12.00",
+      "currency": "PEN",
+      "source_url": "https://aculi.pe/product/nudito-de-la-suerte/",
+      "image_url": "https://aculi.pe/wp-content/uploads/2026/11/Nudito-de-la-Suerte-400x400.png",
+      "pet": "perros",
+      "category": "Juguetes",
+      "presentation": "Presentación de la ficha original",
+      "source_categories": [
+        "Accesorios",
+        "Diversión"
+      ],
+      "source_price_minor_unit": 0,
+      "source_price_raw": "12",
+      "image_file": "aculi-60392.png",
+      "image_sha256": "ab76b16327cb603a5319b145746e426b0e8cc148cae8bb56d8293b2b6aa860d0"
+    },
+    {
+      "source_id": 60402,
+      "sku": "ACULI-60402",
+      "name": "Plumin Desplumin",
+      "price": "15.00",
+      "currency": "PEN",
+      "source_url": "https://aculi.pe/product/plumin-desplumin/",
+      "image_url": "https://aculi.pe/wp-content/uploads/2026/11/Plumin-Desplumin-400x400.png",
+      "pet": "gatos",
+      "category": "Juguetes",
+      "presentation": "Presentación de la ficha original",
+      "source_categories": [
+        "Accesorios",
+        "Diversión",
+        "Gatos"
+      ],
+      "source_price_minor_unit": 0,
+      "source_price_raw": "15",
+      "image_file": "aculi-60402.png",
+      "image_sha256": "35b23a9de970daf7eaa7e95d2a1accf0bbd6629f3c826bdc15ab877a811840fe"
+    },
+    {
+      "source_id": 60375,
+      "sku": "ACULI-60375",
+      "name": "Trompo Loco",
+      "price": "12.00",
+      "currency": "PEN",
+      "source_url": "https://aculi.pe/product/trompo-loco/",
+      "image_url": "https://aculi.pe/wp-content/uploads/2026/11/Trompo-Loco-400x400.png",
+      "pet": "gatos",
+      "category": "Juguetes",
+      "presentation": "Presentación de la ficha original",
+      "source_categories": [
+        "Accesorios",
+        "Diversión",
+        "Gatos"
+      ],
+      "source_price_minor_unit": 0,
+      "source_price_raw": "12",
+      "image_file": "aculi-60375.png",
+      "image_sha256": "cdf65e0951e8468251e1efd1e954589fc5410b265ff18640f873c1958ed3684a"
+    },
+    {
+      "source_id": 60384,
+      "sku": "ACULI-60384",
+      "name": "Bolita Colita",
+      "price": "15.00",
+      "currency": "PEN",
+      "source_url": "https://aculi.pe/product/bolita-colita/",
+      "image_url": "https://aculi.pe/wp-content/uploads/2026/11/Bolita-Colita-400x400.png",
+      "pet": "gatos",
+      "category": "Juguetes",
+      "presentation": "Presentación de la ficha original",
+      "source_categories": [
+        "Accesorios",
+        "Diversión",
+        "Gatos"
+      ],
+      "source_price_minor_unit": 0,
+      "source_price_raw": "15",
+      "image_file": "aculi-60384.png",
+      "image_sha256": "c8c98e4acb9289e8990533ee702481bb9253be35033d3db6ccadf9013183ca8a"
+    },
+    {
+      "source_id": 59451,
+      "sku": "ACULI-59451",
+      "name": "Cat Patiño – Varita para Gatos",
+      "price": "19.00",
+      "currency": "PEN",
+      "source_url": "https://aculi.pe/product/cat-patino-varitas-para-gatos/",
+      "image_url": "https://aculi.pe/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-25-at-16.47.47-400x400.jpeg",
+      "pet": "gatos",
+      "category": "Juguetes",
+      "presentation": "Presentación de la ficha original",
+      "source_categories": [
+        "Accesorios",
+        "Diversión",
+        "Gatos"
+      ],
+      "source_price_minor_unit": 0,
+      "source_price_raw": "19",
+      "image_file": "aculi-59451.jpeg",
+      "image_sha256": "6f60c9cf53add7b4e47fe90beacc65a01c09168ee21c98119b73fbcbaa6b2264"
+    },
+    {
+      "source_id": 60432,
+      "sku": "ACULI-60432",
+      "name": "Collar para Gatitos",
+      "price": "15.00",
+      "currency": "PEN",
+      "source_url": "https://aculi.pe/product/collar-para-gatitos/",
+      "image_url": "https://aculi.pe/wp-content/uploads/2026/11/Gatito-atigrado-con-collar-azul-y-cascabel-rojo-400x400.png",
+      "pet": "gatos",
+      "category": "Accesorios",
+      "presentation": "Presentación de la ficha original",
+      "source_categories": [
+        "Accesorios",
+        "Correas - Pecheras - Otros",
+        "Gatos"
+      ],
+      "source_price_minor_unit": 0,
+      "source_price_raw": "15",
+      "image_file": "aculi-60432.png",
+      "image_sha256": "e604cb92919452cef3e656d523b9b64705f44b842ef426159b934a0b7071f064"
+    },
+    {
+      "source_id": 60428,
+      "sku": "ACULI-60428",
+      "name": "Collar para Perro – Colores Pasteles",
+      "price": "29.00",
+      "currency": "PEN",
+      "source_url": "https://aculi.pe/product/collar-para-perro-colores-pasteles/",
+      "image_url": "https://aculi.pe/wp-content/uploads/2026/11/Beagle-feliz-con-collar-colorido-400x400.png",
+      "pet": "perros",
+      "category": "Accesorios",
+      "presentation": "Presentación de la ficha original",
+      "source_categories": [
+        "Accesorios",
+        "Correas - Pecheras - Otros"
+      ],
+      "source_price_minor_unit": 0,
+      "source_price_raw": "29",
+      "image_file": "aculi-60428.png",
+      "image_sha256": "d1964a5a540f8ab9120f892e939929b65410ff6c695bdb003d9e3ba2f8ec04b9"
+    },
+    {
+      "source_id": 60422,
+      "sku": "ACULI-60422",
+      "name": "Collar para Perro Colorido",
+      "price": "29.00",
+      "currency": "PEN",
+      "source_url": "https://aculi.pe/product/collar-para-perro-colorido/",
+      "image_url": "https://aculi.pe/wp-content/uploads/2026/11/Husky-feliz-con-collar-geometrico-400x400.png",
+      "pet": "perros",
+      "category": "Accesorios",
+      "presentation": "Presentación de la ficha original",
+      "source_categories": [
+        "Accesorios",
+        "Correas - Pecheras - Otros"
+      ],
+      "source_price_minor_unit": 0,
+      "source_price_raw": "29",
+      "image_file": "aculi-60422.png",
+      "image_sha256": "5e2800fbddac640fe44bddc8753cdd130bdfac9d0210f6cbda28c4122e559b62"
+    },
+    {
+      "source_id": 59302,
+      "sku": "ACULI-59302",
+      "name": "Cat Poop Litter – Supreme (mayor rendimiento) – 13KG",
+      "price": "69.00",
+      "currency": "PEN",
+      "source_url": "https://aculi.pe/product/cat-poop-litter-supreme-mayor-rendimiento-13kg/",
+      "image_url": "https://aculi.pe/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-12-at-14.58.29-1-400x400.jpeg",
+      "pet": "gatos",
+      "category": "Higiene",
+      "presentation": "13KG",
+      "source_categories": [
+        "Arena",
+        "Cat Poop",
+        "Cuidado e Higiene",
+        "Gatos"
+      ],
+      "source_price_minor_unit": 0,
+      "source_price_raw": "69",
+      "image_file": "aculi-59302.jpeg",
+      "image_sha256": "ea1f96481a0ada76415860efe206e41f982cbf54d116b845c82cf5095dc3b257"
+    },
+    {
+      "source_id": 59172,
+      "sku": "ACULI-59172",
+      "name": "Furminator – Cepillo Dual Brush – Perros y Gatos",
+      "price": "109.00",
+      "currency": "PEN",
+      "source_url": "https://aculi.pe/product/furminator-cepillo-dual-brush-perros-y-gatos/",
+      "image_url": "https://aculi.pe/wp-content/uploads/2026/05/P-92929-400x400.webp",
+      "pet": "ambos",
+      "category": "Higiene",
+      "presentation": "Presentación de la ficha original",
+      "source_categories": [
+        "Accesorios",
+        "Cepillos"
+      ],
+      "source_price_minor_unit": 0,
+      "source_price_raw": "109",
+      "image_file": "aculi-59172.webp",
+      "image_sha256": "7fcf201fb524d41413230465ecbd4ee5b1a499ca2e2f7bd9d915678b570454a7"
+    },
+    {
+      "source_id": 59150,
+      "sku": "ACULI-59150",
+      "name": "Furminator – Cepillo Para Perros Raza Pequeña – Pelo Corto",
+      "price": "139.00",
+      "currency": "PEN",
+      "source_url": "https://aculi.pe/product/furminator-cepillo-para-perros-raza-pequena-pelo-largo/",
+      "image_url": "https://aculi.pe/wp-content/uploads/2026/05/P-92915-1-400x400.png",
+      "pet": "perros",
+      "category": "Higiene",
+      "presentation": "Presentación de la ficha original",
+      "source_categories": [
+        "Accesorios",
+        "Cepillos"
+      ],
+      "source_price_minor_unit": 0,
+      "source_price_raw": "139",
+      "image_file": "aculi-59150.png",
+      "image_sha256": "a4b4d83c88e0344c8f99ff4a688a096c6f1e981135efb02a40657a14e044e6b6"
+    },
+    {
+      "source_id": 33823,
+      "sku": "ACULI-33823",
+      "name": "Ecopopó",
+      "price": "3.00",
+      "currency": "PEN",
+      "source_url": "https://aculi.pe/product/ecopopo/",
+      "image_url": "https://aculi.pe/wp-content/uploads/2021/01/ecopopo-acu-li-pet-shop-store-bolsas-biodegradable-desechos-excremento-mascota-perros-2-400x400.jpg",
+      "pet": "perros",
+      "category": "Higiene",
+      "presentation": "Presentación de la ficha original",
+      "source_categories": [
+        "Paseos"
+      ],
+      "source_price_minor_unit": 0,
+      "source_price_raw": "3",
+      "image_file": "aculi-33823.jpg",
+      "image_sha256": "be359de31887c909b8c18e2c4183791733e31a03b9810eaf1bdebff05bb5912d"
+    }
+  ]
+}

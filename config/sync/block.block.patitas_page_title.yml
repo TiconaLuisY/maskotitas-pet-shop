@@ -1,0 +1,20 @@
+uuid: 35e4deeb-79ff-4549-ac08-8159dfed94fe
+langcode: es
+status: false
+dependencies:
+  theme:
+    - patitas
+_core:
+  default_config_hash: 6aOgWsNTXjqrDm98TXSAjP6qd2nCijD1xw45MrnbK-Y
+id: patitas_page_title
+theme: patitas
+region: content
+weight: -5
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: 'Título de la página'
+  label_display: '0'
+  provider: core
+visibility: {  }

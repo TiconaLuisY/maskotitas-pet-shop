@@ -1,0 +1,22 @@
+uuid: e152dc3f-21dd-4814-b84d-6c04bc550e42
+langcode: es
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - patitas
+_core:
+  default_config_hash: erQSEZF2XUjNmgTl0uNRBzmg18ZGXwUcw2FhApoeuHk
+id: patitas_content
+theme: patitas
+region: content
+weight: 0
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Contenido principal de la página'
+  label_display: '0'
+  provider: system
+visibility: {  }

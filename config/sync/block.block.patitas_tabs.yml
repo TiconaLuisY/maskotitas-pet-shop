@@ -1,0 +1,20 @@
+uuid: bfa4da3f-9441-4d44-81d7-e4ba69baea4d
+langcode: es
+status: true
+dependencies:
+  theme:
+    - patitas
+id: patitas_tabs
+theme: patitas
+region: content
+weight: -10
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: ''
+  label_display: ''
+  provider: core
+  primary: true
+  secondary: true
+visibility: {  }

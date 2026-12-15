@@ -1,0 +1,18 @@
+{% import '@patitas/components/icons.html.twig' as icon %}
+<section class="wrap product-page">
+  <div class="breadcrumb"><a href="{{ path('<front>') }}">Inicio</a><span>/</span><a href="{{ path('patitas_shop.catalog') }}">Catálogo</a><span>/</span>{{ product.title }}</div>
+  <div class="product-detail-grid"><div class="product-detail-art product-art--{{ product.color }}">{% if product.label %}<span class="product-badge">{{ product.label }}</span>{% endif %}<img src="{{ patitas_assets }}/products/{{ product.art }}" alt="{{ product.title }}" width="600" height="600"></div>
+    <div class="product-detail-copy">
+      <span class="eyebrow">{{ product.brand ? product.brand ~ ' · ' : '' }}{{ product.category }} · {{ product.pet == 'ambos' ? 'PERROS Y GATOS' : product.pet|upper }}</span>
+      <h1>{{ product.title }}</h1>
+      <p class="detail-weight">{{ product.food_type ? product.food_type ~ ' · ' : '' }}{{ product.weight }}</p>
+      <p class="detail-price">{{ product.price }}</p>
+      {% if product.source_url %}<p class="product-source">Precio de referencia de <a href="{{ product.source_url }}" target="_blank" rel="noopener noreferrer">Acu Li ↗</a><br>Consultado el {{ product.source_date }}</p>{% endif %}
+      <p class="detail-description">{{ product.description }}</p>
+      <div class="availability">{{ icon.svg('check') }} Disponible en el catálogo de prueba</div>
+      {{ cart_form }}
+      <p class="product-demo-note">{{ icon.svg('heart') }} Tienda de demostración. Sin cobros reales.</p>
+    </div>
+  </div>
+  {% if related %}<div class="section-heading related-heading"><div><span class="eyebrow">EL CARIÑO VIENE BIEN ACOMPAÑADO</span><h2>También le pueden gustar</h2></div></div><div class="product-grid">{% for product in related %}{% include '@patitas/components/product-card.html.twig' %}{% endfor %}</div>{% endif %}
+</section>

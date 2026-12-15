@@ -1,0 +1,19 @@
+uuid: 31537c88-d54e-43b4-aeb4-28c0af3ae549
+langcode: es
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.default
+    - field.storage.commerce_product.field_label
+id: commerce_product.default.field_label
+field_name: field_label
+entity_type: commerce_product
+bundle: default
+label: 'Etiqueta destacada'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,16 @@
+/.env
+/vendor/
+/web/core/
+/web/modules/contrib/
+/web/themes/contrib/
+/web/profiles/contrib/
+/web/sites/*/files/
+/web/sites/*/settings.php
+/private/
+/backups/
+/node_modules/
+/data/source-cache/
+/data/aculi-foods-draft.json
+__pycache__/
+/.env.*
+!/.env.example

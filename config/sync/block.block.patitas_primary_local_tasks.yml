@@ -1,0 +1,22 @@
+uuid: f62f4886-7fe1-4807-915b-1fce348fd3f5
+langcode: es
+status: false
+dependencies:
+  theme:
+    - patitas
+_core:
+  default_config_hash: nGE3EoPQQaQCuqTUtZgw0-KIzmrqdKDzdNQf2JyPUt4
+id: patitas_primary_local_tasks
+theme: patitas
+region: content
+weight: -4
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: 'Solapas principales'
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: false
+visibility: {  }

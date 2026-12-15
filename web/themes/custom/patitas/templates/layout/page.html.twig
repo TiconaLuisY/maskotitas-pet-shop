@@ -1,0 +1,37 @@
+{% import '@patitas/components/icons.html.twig' as icon %}
+<div class="announcement"><span>Un poquito de amor, una vida de colitas felices</span> {{ icon.svg('paw') }}</div>
+<header class="site-header">
+  <div class="header-inner wrap">
+    <a class="brand" href="{{ path('<front>') }}" aria-label="{{ shop_brand_name }}, inicio"><img class="brand-logo" src="{{ patitas_assets }}/maskotitas-logo.png" width="200" height="200" alt=""><span class="brand-label"><strong>{{ shop_brand_name }}</strong><small>PETSHOP</small></span></a>
+    <nav class="main-nav" aria-label="Navegación principal" id="main-nav">
+      <a href="{{ path('patitas_shop.catalog', {}, {'query': {'mascota': 'perros'}}) }}">Perros</a>
+      <a href="{{ path('patitas_shop.catalog', {}, {'query': {'mascota': 'gatos'}}) }}">Gatos</a>
+      <a href="{{ path('patitas_shop.catalog', {}, {'query': {'categoria': 'Alimentos'}}) }}">Alimentos</a>
+      <a href="{{ path('patitas_shop.catalog', {}, {'query': {'categoria': 'Golosinas'}}) }}">Golosinas</a>
+      <a href="{{ path('patitas_shop.about') }}">Nuestra historia</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-button search-link" href="{{ path('patitas_shop.catalog') }}#buscar" aria-label="Buscar productos">{{ icon.svg('search') }}</a>
+      <a class="cart-link" href="{{ path('patitas_shop.cart') }}" aria-label="Carrito, {{ cart_count }} productos">{{ icon.svg('bag') }}<span class="cart-count">{{ cart_count }}</span></a>
+      <button class="icon-button menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Abrir menú">{{ icon.svg('menu') }}</button>
+    </div>
+  </div>
+</header>
+{% if shop_catalog_provisional %}<div class="catalog-draft-banner">Precios referenciales para este proyecto académico. No representan una cotización oficial de {{ shop_brand_name }}.</div>{% endif %}
+<main id="main-content">{% if patitas_checkout %}<div class="wrap page-heading"><span class="eyebrow">PEDIDO DE DEMOSTRACIÓN · SIN COBROS REALES</span><h1>Tu pedido<span class="accent">.</span></h1></div>{% endif %}{{ page.content }}</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div><a class="brand brand--footer" href="{{ path('<front>') }}" aria-label="{{ shop_brand_name }}, inicio"><img class="brand-logo" src="{{ patitas_assets }}/maskotitas-logo.png" width="200" height="200" alt=""><span class="brand-label"><strong>{{ shop_brand_name }}</strong><small>PETSHOP</small></span></a><p>Pequeños detalles.<br>Grandes muestras de amor.</p></div>
+    <div><h2>Para tu mascota</h2><a href="{{ path('patitas_shop.catalog', {}, {'query': {'mascota': 'perros'}}) }}">Para perros</a><a href="{{ path('patitas_shop.catalog', {}, {'query': {'mascota': 'gatos'}}) }}">Para gatos</a><a href="{{ path('patitas_shop.catalog') }}">Explorar el catálogo</a></div>
+    <div><h2>Estamos para ayudarte</h2><a href="{{ path('patitas_shop.about') }}#preguntas">Preguntas frecuentes</a><button type="button" class="footer-chat" data-open-chat>Habla con nosotros {{ icon.svg('arrow') }}</button><a href="https://www.tiktok.com/@maskotitas.pe" target="_blank" rel="noopener noreferrer">Síguenos en TikTok ↗</a></div>
+    <div class="footer-note"><span class="small-paw">{{ icon.svg('heart') }}</span><h2>Hecho con cariño,<br>para tu mejor compañía.</h2><p>Una tienda de demostración.<br>Sin cobros ni entregas reales.</p></div>
+  </div>
+  <div class="wrap footer-bottom"><span>© {{ 'now'|date('Y') }} {{ shop_brand_name }}. Proyecto académico.</span><span>Con amor por cada patita {{ icon.svg('paw') }}</span></div>
+</footer>
+<section class="chat-panel" id="patitas-chat" aria-labelledby="chat-title" hidden>
+  <header class="chat-header"><span class="chat-avatar"><img src="{{ patitas_assets }}/maskotitas-logo.png" width="200" height="200" alt=""></span><div><h2 id="chat-title">Hola, ¿en qué te ayudo?</h2><p>Asistente de {{ shop_brand_name }}</p></div><button type="button" class="chat-close" aria-label="Cerrar chat">{{ icon.svg('close') }}</button></header>
+  <div class="chat-messages" role="log" aria-live="polite" aria-relevant="additions"><div class="chat-message chat-message--bot">¡Hola! 🐾 Te ayudo a encontrar algo para tu mascota. ¿Buscas productos para perros o para gatos?</div></div>
+  <div class="chat-suggestions"><button type="button" data-chat-prompt="Productos para perros">Para mi perro</button><button type="button" data-chat-prompt="Productos para gatos">Para mi gato</button><button type="button" data-chat-prompt="¿Cómo funcionan las entregas?">Entregas</button></div>
+  <form class="chat-form"><label class="visually-hidden" for="chat-input">Tu mensaje</label><input id="chat-input" name="message" placeholder="Escribe tu mensaje…" maxlength="600" required autocomplete="off"><button type="submit" aria-label="Enviar mensaje">{{ icon.svg('arrow') }}</button></form>
+</section>
+<button class="chat-launcher" type="button" aria-controls="patitas-chat" aria-expanded="false"><span class="chat-launcher-label">¿En qué te ayudo?</span><span class="chat-launcher-icon"><img src="{{ patitas_assets }}/maskotitas-logo.png" width="200" height="200" alt=""><span class="online-dot"></span></span></button>

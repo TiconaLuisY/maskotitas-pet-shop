@@ -1,0 +1,22 @@
+uuid: 21c91df8-f029-4fc2-a141-4e2d818d9fe3
+langcode: es
+status: false
+dependencies:
+  module:
+    - system
+  theme:
+    - patitas
+_core:
+  default_config_hash: eYL19CLDyinGTWYQfBD1DswWzglEotE_kHnHx3AxTXM
+id: patitas_powered
+theme: patitas
+region: content
+weight: 0
+provider: null
+plugin: system_powered_by_block
+settings:
+  id: system_powered_by_block
+  label: 'Funciona con Drupal'
+  label_display: '0'
+  provider: system
+visibility: {  }
