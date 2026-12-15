@@ -34,11 +34,12 @@ docker compose up -d --build --wait web
 docker compose exec -T web sh -ec '
   if ! vendor/bin/drush status --fields=bootstrap --format=string | grep -q Successful; then
     php scripts/require-empty-database.php
-    vendor/bin/drush site:install standard --locale=es --site-name=Maskotitas --account-name=admin --account-mail=admin@patitas.example -y >/tmp/site-install.log 2>&1 || {
-      sed "/password/I d" /tmp/site-install.log >&2
+    install_log=$(mktemp)
+    trap "rm -f \"\$install_log\"" EXIT
+    vendor/bin/drush site:install standard --locale=es --site-name=Maskotitas --account-name=admin --account-mail=admin@patitas.example -y >"$install_log" 2>&1 || {
+      sed "/password/I d" "$install_log" >&2
       exit 1
     }
-    rm -f /tmp/site-install.log
   fi
   chown -R www-data:www-data web/sites/default/files private
   if [ ! -f private/.maskotitas-installed ]; then
@@ -58,3 +59,4 @@ fi
 printf 'Tienda: %s\n' "$url"
 docker compose exec -T --user www-data web vendor/bin/drush uli --uri="$url"
 docker compose up -d n8n
+docker compose up -d --wait --wait-timeout 130 --no-deps n8n
