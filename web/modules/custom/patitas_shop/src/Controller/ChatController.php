@@ -42,7 +42,7 @@ final class ChatController extends ControllerBase {
     }
     $flood->register('patitas.chat', 60, $identifier);
     try {
-      $response = \Drupal::httpClient()->post('http://n8n:5678/webhook/maskotitas-chat', [
+      $response = \Drupal::httpClient()->post('http://n8n:5678/webhook/patitas-catalogo-chat', [
         'connect_timeout' => 1,
         'timeout' => 9,
         'allow_redirects' => FALSE,

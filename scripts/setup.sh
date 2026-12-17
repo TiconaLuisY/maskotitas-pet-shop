@@ -64,9 +64,24 @@ compose=(docker compose -f compose.yaml)
   fi
 '
 "${compose[@]}" exec -T --user www-data web vendor/bin/drush cr
-"${compose[@]}" stop n8n
-"${compose[@]}" run --rm --no-deps n8n import:workflow --input=/workflows/maskotitas-chat.json
-"${compose[@]}" run --rm --no-deps n8n publish:workflow --id=maskotitasChat01
+workflow_file=/workflows/maskotitas-chat.json
+workflow_hash=$(sha256sum n8n/maskotitas-chat.json | cut -d ' ' -f 1)
+installed_hash=$("${compose[@]}" run --rm --no-deps --entrypoint sh n8n -c '
+  if [ -f /home/node/.n8n/.maskotitas-workflow ]; then
+    cat /home/node/.n8n/.maskotitas-workflow
+  fi
+')
+if [[ "$installed_hash" != "$workflow_hash" ]]; then
+  "${compose[@]}" stop n8n
+  if [[ -n "$installed_hash" ]]; then
+    "${compose[@]}" run --rm --no-deps n8n unpublish:workflow --id=maskotitasChat01
+  fi
+  "${compose[@]}" run --rm --no-deps n8n import:workflow --input="$workflow_file"
+  "${compose[@]}" run --rm --no-deps n8n publish:workflow --id=maskotitasChat01
+  "${compose[@]}" run --rm --no-deps --entrypoint sh n8n -c '
+    printf "%s\n" "$1" > /home/node/.n8n/.maskotitas-workflow
+  ' sh "$workflow_hash"
+fi
 "${compose[@]}" up -d --wait n8n
 
 url="http://$elastic_ip"

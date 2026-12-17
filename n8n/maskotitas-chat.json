@@ -14,7 +14,7 @@
       ],
       "parameters": {
         "httpMethod": "POST",
-        "path": "maskotitas-chat",
+        "path": "patitas-catalogo-chat",
         "responseMode": "lastNode",
         "options": {},
         "responseData": "firstEntryJson"
