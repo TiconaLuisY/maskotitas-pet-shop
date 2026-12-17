@@ -13,9 +13,9 @@ services:
       DRUPAL_DB_HOST: db
       DRUPAL_DB_NAME: patitas
       DRUPAL_DB_USER: patitas
-      DRUPAL_DB_PASSWORD: ${DRUPAL_DB_PASSWORD:?Ejecuta bash scripts/setup.sh}
-      DRUPAL_HASH_SALT: ${DRUPAL_HASH_SALT:?Ejecuta bash scripts/setup.sh}
-      PATITAS_ELASTIC_IP: ${PATITAS_ELASTIC_IP:?Ejecuta bash scripts/setup.sh --ip-elastica IP}
+      DRUPAL_DB_PASSWORD: ${DRUPAL_DB_PASSWORD:?Ejecuta bash ./setup.sh}
+      DRUPAL_HASH_SALT: ${DRUPAL_HASH_SALT:?Ejecuta bash ./setup.sh}
+      PATITAS_ELASTIC_IP: ${PATITAS_ELASTIC_IP:?Ejecuta bash ./setup.sh}
       PATITAS_N8N_SECRET: ${PATITAS_N8N_SECRET:-}
     depends_on:
       db:
@@ -27,7 +27,7 @@ services:
     environment:
       MARIADB_DATABASE: patitas
       MARIADB_USER: patitas
-      MARIADB_PASSWORD: ${DRUPAL_DB_PASSWORD:?Ejecuta bash scripts/setup.sh}
+      MARIADB_PASSWORD: ${DRUPAL_DB_PASSWORD:?Ejecuta bash ./setup.sh}
       MARIADB_RANDOM_ROOT_PASSWORD: "1"
     volumes:
       - database:/var/lib/mysql

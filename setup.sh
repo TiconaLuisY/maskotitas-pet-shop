@@ -1,17 +1,23 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")"
 
-if [[ ${1:-} == --ip-elastica && $# == 2 ]]; then
-  elastic_ip=$2
-elif (( $# == 0 )) && [[ -f .env ]]; then
+elastic_ip=
+if [[ -f .env ]]; then
   elastic_ip=$(sed -n 's/^PATITAS_ELASTIC_IP=//p' .env | tail -n 1)
-else
-  elastic_ip=
+fi
+
+if [[ -z $elastic_ip ]] && command -v curl >/dev/null; then
+  metadata=http://169.254.169.254/latest
+  if token=$(curl -fsS --noproxy '*' --max-time 3 -X PUT \
+    -H 'X-aws-ec2-metadata-token-ttl-seconds: 60' "$metadata/api/token" 2>/dev/null); then
+    elastic_ip=$(curl -fsS --noproxy '*' --max-time 3 \
+      -H "X-aws-ec2-metadata-token: $token" "$metadata/meta-data/public-ipv4" 2>/dev/null) || elastic_ip=
+  fi
 fi
 
 if [[ ! $elastic_ip =~ ^(0|[1-9][0-9]{0,2})(\.(0|[1-9][0-9]{0,2})){3}$ ]]; then
-  echo 'Uso: bash scripts/setup.sh --ip-elastica IP (IPv4 de la instancia EC2)' >&2
+  echo 'No se encontró una IPv4 pública válida. Asocia la IP elástica en EC2 o configura PATITAS_ELASTIC_IP en .env y vuelve a ejecutar sudo bash ./setup.sh.' >&2
   exit 1
 fi
 IFS=. read -r -a octets <<< "$elastic_ip"
