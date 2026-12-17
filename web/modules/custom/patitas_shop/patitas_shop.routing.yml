@@ -54,6 +54,15 @@ patitas_shop.chat:
   requirements:
     _permission: 'access content'
     _csrf_request_header_token: 'TRUE'
+patitas_shop.chat_workflow:
+  path: '/patitas/chat/workflow'
+  defaults:
+    _controller: '\Drupal\patitas_shop\Controller\ChatController::workflowReply'
+  methods: [POST]
+  requirements:
+    _permission: 'access content'
+  options:
+    no_cache: true
 patitas_shop.catalog_api:
   path: '/patitas/catalogo.json'
   defaults:

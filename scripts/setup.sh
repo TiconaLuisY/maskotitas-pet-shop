@@ -37,6 +37,11 @@ else
 fi
 export PATITAS_ELASTIC_IP="$elastic_ip"
 
+if ! grep -Eq '^PATITAS_N8N_SECRET=.+$' .env; then
+  sed -i '/^PATITAS_N8N_SECRET=/d' .env
+  printf '\nPATITAS_N8N_SECRET=%s\n' "$(random_hex)" >> .env
+fi
+
 compose=(docker compose -f compose.yaml)
 "${compose[@]}" up -d --build --wait web
 "${compose[@]}" exec -T web sh -ec '
@@ -58,6 +63,12 @@ compose=(docker compose -f compose.yaml)
     touch private/.maskotitas-installed
   fi
 '
+"${compose[@]}" exec -T --user www-data web vendor/bin/drush cr
+"${compose[@]}" stop n8n
+"${compose[@]}" run --rm --no-deps n8n import:workflow --input=/workflows/maskotitas-chat.json
+"${compose[@]}" run --rm --no-deps n8n publish:workflow --id=maskotitasChat01
+"${compose[@]}" up -d --wait n8n
+
 url="http://$elastic_ip"
 printf 'Tienda: %s\n' "$url"
 "${compose[@]}" exec -T --user www-data web vendor/bin/drush uli --uri="$url"

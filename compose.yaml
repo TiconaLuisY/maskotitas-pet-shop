@@ -16,7 +16,7 @@ services:
       DRUPAL_DB_PASSWORD: ${DRUPAL_DB_PASSWORD:?Ejecuta bash scripts/setup.sh}
       DRUPAL_HASH_SALT: ${DRUPAL_HASH_SALT:?Ejecuta bash scripts/setup.sh}
       PATITAS_ELASTIC_IP: ${PATITAS_ELASTIC_IP:?Ejecuta bash scripts/setup.sh --ip-elastica IP}
-      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      PATITAS_N8N_SECRET: ${PATITAS_N8N_SECRET:-}
     depends_on:
       db:
         condition: service_healthy
@@ -37,7 +37,28 @@ services:
       timeout: 5s
       retries: 30
 
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:2.50.14
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5678:5678"
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      PATITAS_N8N_SECRET: ${PATITAS_N8N_SECRET:-}
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      EXECUTIONS_DATA_MAX_AGE: "72"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5678/healthz/readiness').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./n8n/maskotitas-chat.json:/workflows/maskotitas-chat.json:ro
+
 volumes:
   database:
   public_files:
   private_files:
+  n8n_data:

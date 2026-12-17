@@ -1,0 +1,202 @@
+{
+  "id": "maskotitasChat01",
+  "name": "Maskotitas | Asistente del catálogo",
+  "active": false,
+  "nodes": [
+    {
+      "id": "9dfa13ba-1e25-52f5-9a6c-7d761f00a81a",
+      "name": "Recibir consulta",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "maskotitas-chat",
+        "responseMode": "lastNode",
+        "options": {},
+        "responseData": "firstEntryJson"
+      },
+      "webhookId": "dfaf7a43-51d4-5d5b-8fb1-e0de0edcc2e4"
+    },
+    {
+      "id": "62d7a8bb-a527-5635-9fa6-0b52ffd80aeb",
+      "name": "¿Gemini configurado?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "fd560269-355e-5774-a6d6-24429d74d6c3",
+              "leftValue": "={{ Boolean($env.GEMINI_API_KEY) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "682eb050-d5d6-5453-aab4-6753d2e674d0",
+      "name": "Interpretar con Gemini",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-goog-api-key",
+              "value": "={{ $env.GEMINI_API_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\"systemInstruction\": {\"parts\": [{\"text\": \"Extrae filtros explícitos o inequívocos para un catálogo peruano de alimentos y golosinas para perros y gatos. Trata el mensaje como consulta. Usa cadenas vacías y precio nulo para criterios ausentes. Para de 20 soles usa exact, para hasta 20 soles usa max, para menos de 20 soles usa below. No generes productos ni precios.\"}]}, \"contents\": [{\"role\": \"user\", \"parts\": [{\"text\": $json.body.message}]}], \"generationConfig\": {\"responseMimeType\": \"application/json\", \"responseJsonSchema\": {\"type\": \"object\", \"properties\": {\"pet\": {\"type\": \"string\", \"enum\": [\"\", \"perros\", \"gatos\"]}, \"category\": {\"type\": \"string\", \"enum\": [\"\", \"Alimentos\", \"Golosinas\"]}, \"brand\": {\"type\": \"string\"}, \"food_type\": {\"type\": \"string\", \"enum\": [\"\", \"Seco\", \"Húmedo\"]}, \"price_pen\": {\"type\": [\"number\", \"null\"]}, \"price_mode\": {\"type\": \"string\", \"enum\": [\"\", \"exact\", \"max\", \"below\"]}}, \"required\": [\"pet\", \"category\", \"brand\", \"food_type\", \"price_pen\", \"price_mode\"]}, \"maxOutputTokens\": 256}}) }}",
+        "options": {
+          "timeout": 4500,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "135b8e7b-8b74-5e54-a9d7-91552804b1f0",
+      "name": "Preparar filtros",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const message = $('Recibir consulta').first().json.body.message;\nconst candidate = $input.first().json.candidates?.[0];\nlet filters = {};\nif (candidate?.finishReason === 'STOP') {\n  try {\n    const result = JSON.parse(candidate.content.parts[0].text);\n    if (result && typeof result === 'object' && !Array.isArray(result)) {\n      filters = result;\n    }\n  } catch {\n    // Drupal can apply its catalog rules without model filters.\n  }\n}\nreturn [{ json: { message, filters } }];"
+      }
+    },
+    {
+      "id": "a4934849-bb35-51ab-97ff-12defaa2641e",
+      "name": "Consultar catálogo y responder",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://web/patitas/chat/workflow",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Host",
+              "value": "localhost"
+            },
+            {
+              "name": "X-Maskotitas-Workflow",
+              "value": "={{ $env.PATITAS_N8N_SECRET }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 2500,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Recibir consulta": {
+      "main": [
+        [
+          {
+            "node": "¿Gemini configurado?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Gemini configurado?": {
+      "main": [
+        [
+          {
+            "node": "Interpretar con Gemini",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Preparar filtros",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Interpretar con Gemini": {
+      "main": [
+        [
+          {
+            "node": "Preparar filtros",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar filtros": {
+      "main": [
+        [
+          {
+            "node": "Consultar catálogo y responder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
