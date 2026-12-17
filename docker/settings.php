@@ -12,14 +12,9 @@ $databases['default']['default'] = [
   'prefix' => '',
 ];
 $settings['hash_salt'] = getenv('DRUPAL_HASH_SALT') ?: '';
-$settings['trusted_host_patterns'] = [getenv('DRUPAL_TRUSTED_HOSTS') ?: '^(localhost|127\.0\.0\.1)$'];
-if ($domain = getenv('PATITAS_DOMAIN')) {
-  $settings['trusted_host_patterns'][] = '^' . preg_quote($domain, '/') . '$';
-  $settings['reverse_proxy'] = TRUE;
-  $settings['reverse_proxy_addresses'] = gethostbynamel('proxy') ?: [];
-  $settings['reverse_proxy_trusted_headers'] =
-    \Symfony\Component\HttpFoundation\Request::HEADER_X_FORWARDED_PROTO |
-    \Symfony\Component\HttpFoundation\Request::HEADER_X_FORWARDED_FOR;
+$settings['trusted_host_patterns'] = ['^(localhost|127\.0\.0\.1)$'];
+if ($elastic_ip = getenv('PATITAS_ELASTIC_IP')) {
+  $settings['trusted_host_patterns'][] = '^' . preg_quote($elastic_ip, '/') . '$';
 }
 $settings['file_private_path'] = getenv('DRUPAL_PRIVATE_PATH') ?: dirname(DRUPAL_ROOT) . '/private';
 $settings['config_sync_directory'] = dirname(DRUPAL_ROOT) . '/config/sync';

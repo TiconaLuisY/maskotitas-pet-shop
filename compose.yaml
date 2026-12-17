@@ -5,7 +5,7 @@ services:
     build: .
     restart: unless-stopped
     ports:
-      - "127.0.0.1:8088:80"
+      - "80:80"
     volumes:
       - public_files:/var/www/html/web/sites/default/files
       - private_files:/var/www/html/private
@@ -15,7 +15,8 @@ services:
       DRUPAL_DB_USER: patitas
       DRUPAL_DB_PASSWORD: ${DRUPAL_DB_PASSWORD:?Ejecuta bash scripts/setup.sh}
       DRUPAL_HASH_SALT: ${DRUPAL_HASH_SALT:?Ejecuta bash scripts/setup.sh}
-      PATITAS_DOMAIN: ${PATITAS_DOMAIN:-}
+      PATITAS_ELASTIC_IP: ${PATITAS_ELASTIC_IP:?Ejecuta bash scripts/setup.sh --ip-elastica IP}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
     depends_on:
       db:
         condition: service_healthy
@@ -36,25 +37,7 @@ services:
       timeout: 5s
       retries: 30
 
-  proxy:
-    image: caddy:2
-    profiles: ["aws"]
-    restart: unless-stopped
-    environment:
-      PATITAS_DOMAIN: ${PATITAS_DOMAIN:-localhost}
-    ports:
-      - "80:80"
-      - "443:443"
-    volumes:
-      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
-      - certificates:/data
-      - proxy_config:/config
-    depends_on:
-      - web
-
 volumes:
   database:
   public_files:
   private_files:
-  certificates:
-  proxy_config:

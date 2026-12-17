@@ -10,7 +10,7 @@ from html import unescape
 from decimal import Decimal
 from pathlib import Path
 
-BASE = 'http://127.0.0.1:8088'
+BASE = 'http://127.0.0.1'
 
 
 class FormParser(HTMLParser):
